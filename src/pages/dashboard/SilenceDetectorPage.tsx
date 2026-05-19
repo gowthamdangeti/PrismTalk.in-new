@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { LucideClock, LucideAlertCircle, LucidePlay } from "lucide-react";
+import { LucideClock, LucideAlertCircle, LucidePlay, LucideAlertTriangle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 
@@ -22,7 +22,7 @@ export default function SilenceDetectorPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center">
@@ -33,7 +33,7 @@ export default function SilenceDetectorPage() {
           <p className="text-sm text-[var(--secondary-text)]">Detect hesitation, long pauses, and panic silence in real-time.</p>
         </div>
         <Link to="/mock-interview">
-          <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold">
+          <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-shadow">
             <LucidePlay className="w-4 h-4" /> Start Detection
           </motion.button>
         </Link>
@@ -46,8 +46,8 @@ export default function SilenceDetectorPage() {
           <div className={`text-5xl font-bold font-mono ${silenceTimer > 5 ? "text-red-400" : silenceTimer > 2 ? "text-amber-400" : "text-emerald-400"}`}>
             {silenceTimer.toFixed(1)}s
           </div>
-          <div className={`text-sm mt-2 ${silenceTimer > 5 ? "text-red-400" : "text-[var(--secondary-text)]"}`}>
-            {silenceTimer > 5 ? "⚠ Panic silence detected!" : silenceTimer > 2 ? "Hesitation detected" : "Speaking normally"}
+          <div className={`text-sm mt-2 flex items-center justify-center gap-2 ${silenceTimer > 5 ? "text-red-400" : "text-[var(--secondary-text)]"}`}>
+            {silenceTimer > 5 ? <><LucideAlertTriangle className="w-4 h-4" /> Panic silence detected!</> : silenceTimer > 2 ? "Hesitation detected" : "Speaking normally"}
           </div>
         </div>
         <div className="w-full h-4 rounded-full bg-[var(--border)] overflow-hidden">
@@ -91,7 +91,7 @@ export default function SilenceDetectorPage() {
           { label: "Avg Silence", value: "3.8s", color: "text-amber-400" },
           { label: "Recovery Rate", value: "87%", color: "text-emerald-400" },
         ].map((stat) => (
-          <motion.div key={stat.label} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="glass rounded-xl p-5 text-center">
+          <motion.div key={stat.label} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="glass rounded-xl p-5 text-center hover:border-cyan-500/20 transition-all cursor-default">
             <div className={`text-2xl font-bold ${stat.color}`}>{stat.value}</div>
             <div className="text-xs text-[var(--secondary-text)] mt-1">{stat.label}</div>
           </motion.div>

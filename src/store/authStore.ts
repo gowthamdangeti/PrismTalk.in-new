@@ -44,12 +44,14 @@ export const useAuthStore = create<AuthStore>((set) => ({
 
         if (!profile) {
           const fullName = data.user.user_metadata?.full_name || '';
+          const avatarUrl = data.user.user_metadata?.avatar_url || '';
           const { data: newProfile, error: insertError } = await supabase
             .from('profiles')
             .insert({
               id: data.user.id,
               email: data.user.email!,
               full_name: fullName,
+              avatar_url: avatarUrl,
             })
             .select()
             .maybeSingle();
@@ -59,7 +61,13 @@ export const useAuthStore = create<AuthStore>((set) => ({
           }
         }
 
-        set({ user: profile || { id: data.user.id, email: data.user.email!, full_name: data.user.user_metadata?.full_name } });
+        const userData: User = {
+          id: data.user.id,
+          email: data.user.email!,
+          full_name: profile?.full_name || data.user.user_metadata?.full_name,
+          avatar_url: profile?.avatar_url || data.user.user_metadata?.avatar_url,
+        };
+        set({ user: userData });
       }
 
       return { error: null };
@@ -87,7 +95,6 @@ export const useAuthStore = create<AuthStore>((set) => ({
       if (error) throw error;
 
       if (data.user) {
-        // Create profile
         await supabase.from('profiles').insert({
           id: data.user.id,
           email: data.user.email!,
@@ -149,12 +156,14 @@ export const useAuthStore = create<AuthStore>((set) => ({
 
         if (!profile) {
           const fullName = user.user_metadata?.full_name || '';
+          const avatarUrl = user.user_metadata?.avatar_url || '';
           const { data: newProfile, error: insertError } = await supabase
             .from('profiles')
             .insert({
               id: user.id,
               email: user.email!,
               full_name: fullName,
+              avatar_url: avatarUrl,
             })
             .select()
             .maybeSingle();
@@ -164,14 +173,14 @@ export const useAuthStore = create<AuthStore>((set) => ({
           }
         }
 
-        const name =
-          profile?.full_name ||
-          user?.user_metadata?.full_name;
+        const userData: User = {
+          id: user.id,
+          email: user.email!,
+          full_name: profile?.full_name || user.user_metadata?.full_name,
+          avatar_url: profile?.avatar_url || user.user_metadata?.avatar_url,
+        };
 
-        set({ 
-          user: profile ? { ...profile, full_name: name } : { id: user.id, email: user.email!, full_name: name },
-          loading: false 
-        });
+        set({ user: userData, loading: false });
       } else {
         set({ user: null, loading: false });
       }

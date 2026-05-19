@@ -110,7 +110,6 @@ export const Sidebar = () => {
               <span className="text-lg font-bold text-[var(--primary-text)] whitespace-nowrap">
                 Prism<span className="text-[var(--primary)]">Talk</span>
               </span>
-              <div className="text-[10px] text-[var(--muted-text)] uppercase tracking-wider">AI OS v2.0</div>
             </motion.div>
           )}
         </AnimatePresence>

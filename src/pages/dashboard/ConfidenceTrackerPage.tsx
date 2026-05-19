@@ -54,8 +54,8 @@ export default function ConfidenceTrackerPage() {
           { icon: LucideTrendingDown, label: "Confidence Drop", value: "-23%", trend: "Recovering", color: "text-amber-400" },
           { icon: LucideZap, label: "Recovery Time", value: "4.2s", trend: "Improving", color: "text-emerald-400" },
         ].map((metric, i) => (
-          <motion.div key={metric.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 + i * 0.1 }} className="glass rounded-xl p-5">
-            <metric.icon className={`w-6 h-6 ${metric.color} mb-3`} />
+          <motion.div key={metric.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 + i * 0.1 }} className="glass rounded-xl p-5 hover:border-orange-500/20 transition-all cursor-default group">
+            <metric.icon className={`w-6 h-6 ${metric.color} mb-3 group-hover:scale-110 transition-transform`} />
             <div className="text-2xl font-bold text-[var(--primary-text)]">{metric.value}</div>
             <div className="text-xs text-[var(--secondary-text)] mt-1">{metric.label}</div>
             <div className={`text-xs font-medium mt-1 ${metric.color}`}>{metric.trend}</div>

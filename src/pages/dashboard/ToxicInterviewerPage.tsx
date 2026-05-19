@@ -12,7 +12,7 @@ const toxicBehaviors = [
 export default function ToxicInterviewerPage() {
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center">
@@ -23,7 +23,7 @@ export default function ToxicInterviewerPage() {
           <p className="text-sm text-[var(--secondary-text)]">Aggressive AI persona that tests your emotional resilience.</p>
         </div>
         <Link to="/mock-interview">
-          <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold">
+          <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold shadow-lg shadow-purple-500/20 hover:shadow-purple-500/40 transition-shadow">
             <LucidePlay className="w-4 h-4" /> Enter Arena
           </motion.button>
         </Link>

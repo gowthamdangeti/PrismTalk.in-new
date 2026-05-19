@@ -21,6 +21,7 @@ import SilenceDetectorPage from "@/pages/dashboard/SilenceDetectorPage";
 import PersonalitySwitcherPage from "@/pages/dashboard/PersonalitySwitcherPage";
 import CompanyModesPage from "@/pages/dashboard/CompanyModesPage";
 import DashboardLayout from "@/components/layout/DashboardLayout";
+import ProtectedRoute from "@/components/layout/ProtectedRoute";
 
 function App() {
   return (
@@ -29,7 +30,7 @@ function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
         
-        <Route path="/" element={<DashboardLayout />}>
+        <Route path="/" element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>}>
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="mock-interview" element={<MockInterviewPage />} />
           <Route path="gd-simulator" element={<GDSimulatorPage />} />
