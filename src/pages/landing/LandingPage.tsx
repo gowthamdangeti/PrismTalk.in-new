@@ -1,16 +1,26 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/landing/Hero";
-import { Features } from "@/components/landing/Features";
+import { InterviewModes } from "@/components/landing/InterviewModes";
+import { VoiceAnalytics } from "@/components/landing/VoiceAnalytics";
+import { PressureSimulation } from "@/components/landing/PressureSimulation";
+import { AdaptiveMemory } from "@/components/landing/AdaptiveMemory";
+import { RealisticEnvironment } from "@/components/landing/RealisticEnvironment";
+import { StatsSection } from "@/components/landing/StatsSection";
 import { CTASection } from "@/components/landing/CTASection";
 
 export default function LandingPage() {
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen overflow-hidden">
       <Navbar />
       <main>
         <Hero />
-        <Features />
+        <StatsSection />
+        <InterviewModes />
+        <VoiceAnalytics />
+        <PressureSimulation />
+        <AdaptiveMemory />
+        <RealisticEnvironment />
         <CTASection />
       </main>
       <Footer />
