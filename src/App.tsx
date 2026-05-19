@@ -4,35 +4,55 @@ import LoginPage from "@/pages/auth/LoginPage";
 import DashboardPage from "@/pages/dashboard/DashboardPage";
 import MockInterviewPage from "@/pages/dashboard/MockInterviewPage";
 import GDSimulatorPage from "@/pages/dashboard/GDSimulatorPage";
-import ReplayCoachPage from "@/pages/dashboard/ReplayCoachPage";
 import DailyChallengePage from "@/pages/dashboard/DailyChallengePage";
 import PlacementReadinessPage from "@/pages/dashboard/PlacementReadinessPage";
 import SettingsPage from "@/pages/dashboard/SettingsPage";
+import PressureModePage from "@/pages/dashboard/PressureModePage";
+import ToxicInterviewerPage from "@/pages/dashboard/ToxicInterviewerPage";
+import ChaosModePage from "@/pages/dashboard/ChaosModePage";
+import DebateDuelPage from "@/pages/dashboard/DebateDuelPage";
+import MemoryEnginePage from "@/pages/dashboard/MemoryEnginePage";
+import ConfidenceTrackerPage from "@/pages/dashboard/ConfidenceTrackerPage";
+import VoiceAnalyticsPage from "@/pages/dashboard/VoiceAnalyticsPage";
+import DailyBossPage from "@/pages/dashboard/DailyBossPage";
+import BattleModePage from "@/pages/dashboard/BattleModePage";
+import TrapQuestionsPage from "@/pages/dashboard/TrapQuestionsPage";
+import SilenceDetectorPage from "@/pages/dashboard/SilenceDetectorPage";
+import PersonalitySwitcherPage from "@/pages/dashboard/PersonalitySwitcherPage";
+import CompanyModesPage from "@/pages/dashboard/CompanyModesPage";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 
 function App() {
   return (
     <Router>
       <Routes>
-        {/* Landing Page */}
         <Route path="/" element={<LandingPage />} />
-        
-        {/* Auth Pages */}
         <Route path="/login" element={<LoginPage />} />
         
-        {/* Dashboard Routes */}
         <Route path="/" element={<DashboardLayout />}>
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="mock-interview" element={<MockInterviewPage />} />
           <Route path="gd-simulator" element={<GDSimulatorPage />} />
-          <Route path="replay-coach" element={<ReplayCoachPage />} />
           <Route path="daily-challenge" element={<DailyChallengePage />} />
           <Route path="placement-score" element={<PlacementReadinessPage />} />
-          <Route path="analytics" element={<DashboardPage />} />
+          <Route path="analytics" element={<VoiceAnalyticsPage />} />
           <Route path="settings" element={<SettingsPage />} />
+          
+          {/* New AI Features */}
+          <Route path="pressure-mode" element={<PressureModePage />} />
+          <Route path="toxic-interviewer" element={<ToxicInterviewerPage />} />
+          <Route path="chaos-mode" element={<ChaosModePage />} />
+          <Route path="debate-duel" element={<DebateDuelPage />} />
+          <Route path="memory-engine" element={<MemoryEnginePage />} />
+          <Route path="confidence-tracker" element={<ConfidenceTrackerPage />} />
+          <Route path="daily-boss" element={<DailyBossPage />} />
+          <Route path="battle-mode" element={<BattleModePage />} />
+          <Route path="trap-questions" element={<TrapQuestionsPage />} />
+          <Route path="silence-detector" element={<SilenceDetectorPage />} />
+          <Route path="personality-switcher" element={<PersonalitySwitcherPage />} />
+          <Route path="company-modes" element={<CompanyModesPage />} />
         </Route>
 
-        {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>

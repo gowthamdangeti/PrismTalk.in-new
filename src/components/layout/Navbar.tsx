@@ -23,9 +23,7 @@ export const Navbar = () => {
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       className="fixed top-0 left-0 right-0 z-50 px-6 py-4 transition-all duration-500"
       style={{
-        background: scrolled 
-          ? "rgba(250, 251, 255, 0.8)" 
-          : "transparent",
+        background: scrolled ? "var(--surface)" : "transparent",
         backdropFilter: scrolled ? "blur(20px)" : "none",
         borderBottom: scrolled ? "1px solid var(--border)" : "1px solid transparent",
       }}

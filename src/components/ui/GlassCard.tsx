@@ -14,7 +14,7 @@ export const GlassCard = ({ children, className, hover = true }: GlassCardProps)
       transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
       className={cn(
         "glass rounded-[var(--radius-card)] p-6 shadow-[var(--shadow-atmospheric)] transition-all duration-300",
-        hover && "glass-hover hover:shadow-[var(--shadow-atmospheric)] hover:border-[rgba(6,83,197,0.15)]",
+        hover && "glass-hover hover:shadow-[var(--shadow-atmospheric)] hover:border-[var(--primary)]/15",
         className
       )}
     >

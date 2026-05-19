@@ -97,17 +97,19 @@ const ParticleField = () => {
       {particles.map((p) => (
         <motion.div
           key={p.id}
-          className="absolute rounded-full bg-[var(--primary)]/20"
+          className="absolute rounded-full"
           style={{
             left: `${p.x}%`,
             top: `${p.y}%`,
             width: p.size,
             height: p.size,
+            background: "var(--primary)",
+            opacity: 0.15,
           }}
           animate={{
             y: [0, -30, 0],
             x: [0, Math.random() * 20 - 10, 0],
-            opacity: [0.2, 0.6, 0.2],
+            opacity: [0.1, 0.4, 0.1],
           }}
           transition={{
             duration: p.duration,
@@ -150,13 +152,13 @@ export const Hero = () => {
     <section ref={containerRef} className="relative min-h-screen flex items-center overflow-hidden pt-24 pb-20">
       <ParticleField />
 
-      {/* Ambient orbs */}
-      <div className="absolute top-[-10%] left-[-5%] w-[500px] h-[500px] bg-[var(--primary)]/10 rounded-full blur-[120px]" />
-      <div className="absolute bottom-[-10%] right-[-5%] w-[400px] h-[400px] bg-[var(--accent-cyan)]/8 rounded-full blur-[100px]" />
-      <div className="absolute top-[40%] right-[20%] w-[300px] h-[300px] bg-purple-500/5 rounded-full blur-[80px]" />
+      {/* Ambient orbs - theme aware */}
+      <div className="absolute top-[-10%] left-[-5%] w-[500px] h-[500px] rounded-full blur-[120px] opacity-20 dark:opacity-10" style={{ background: "var(--primary)" }} />
+      <div className="absolute bottom-[-10%] right-[-5%] w-[400px] h-[400px] rounded-full blur-[100px] opacity-15 dark:opacity-8" style={{ background: "var(--accent-cyan)" }} />
+      <div className="absolute top-[40%] right-[20%] w-[300px] h-[300px] rounded-full blur-[80px] opacity-10 dark:opacity-5" style={{ background: "#8B5CF6" }} />
 
       {/* Grid pattern overlay */}
-      <div className="absolute inset-0 opacity-[0.02]" style={{
+      <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.02]" style={{
         backgroundImage: `linear-gradient(var(--primary-text) 1px, transparent 1px), linear-gradient(90deg, var(--primary-text) 1px, transparent 1px)`,
         backgroundSize: '60px 60px',
       }} />
@@ -188,7 +190,7 @@ export const Hero = () => {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-                className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight leading-[0.95]"
+                className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight leading-[0.95] text-[var(--heading)]"
               >
                 Practice Real
                 <br />
@@ -365,7 +367,7 @@ export const Hero = () => {
         </div>
       </motion.div>
 
-      {/* Bottom gradient fade */}
+      {/* Bottom gradient fade - theme aware */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[var(--background)] to-transparent pointer-events-none" />
     </section>
   );

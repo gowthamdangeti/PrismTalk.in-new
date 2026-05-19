@@ -8,12 +8,12 @@ export const CTASection = () => {
     <section className="relative py-32 px-6 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[var(--primary)]/10 rounded-full blur-[150px]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[var(--accent-cyan)]/10 rounded-full blur-[100px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full blur-[150px] opacity-15 dark:opacity-10" style={{ background: "var(--primary)" }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full blur-[100px] opacity-10 dark:opacity-5" style={{ background: "var(--accent-cyan)" }} />
       </div>
 
       {/* Grid pattern */}
-      <div className="absolute inset-0 opacity-[0.02]" style={{
+      <div className="absolute inset-0 opacity-[0.02] dark:opacity-[0.015]" style={{
         backgroundImage: `linear-gradient(var(--primary-text) 1px, transparent 1px), linear-gradient(90deg, var(--primary-text) 1px, transparent 1px)`,
         backgroundSize: '40px 40px',
       }} />
@@ -28,7 +28,7 @@ export const CTASection = () => {
         {/* Glass container */}
         <div className="glass rounded-[40px] p-12 md:p-16 relative overflow-hidden">
           {/* Inner gradient */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[var(--primary)]/5 to-[var(--accent-cyan)]/5" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--primary)]/5 to-[var(--accent-cyan)]/5 dark:from-[var(--primary)]/10 dark:to-[var(--accent-cyan)]/10" />
           
           {/* Content */}
           <div className="relative z-10 flex flex-col items-center gap-8">
@@ -45,7 +45,7 @@ export const CTASection = () => {
 
             {/* Heading */}
             <div className="flex flex-col gap-4">
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--heading)]">
                 Ready to Transform
                 <br />
                 <span className="gradient-text">Your Interview Skills?</span>

@@ -34,19 +34,20 @@
 }
 
 :root {
-  --background: #FAFBFF;
-  --surface: rgba(255, 255, 255, 0.7);
-  --card: rgba(255, 255, 255, 0.6);
-  --border: rgba(15, 23, 42, 0.06);
-  --primary-text: #0A0F1E;
-  --secondary-text: #4A5568;
-  --muted-text: #718096;
-  --placeholder: #A0AEC0;
-  --heading: #030712;
-  --card-title: #0A0F1E;
-  --sidebar: rgba(255, 255, 255, 0.6);
+  /* LIGHT MODE - Premium Minimal */
+  --background: #F8FAFC;
+  --surface: rgba(255, 255, 255, 0.8);
+  --card: rgba(255, 255, 255, 0.7);
+  --border: rgba(15, 23, 42, 0.08);
+  --primary-text: #0F172A;
+  --secondary-text: #475569;
+  --muted-text: #64748B;
+  --placeholder: #94A3B8;
+  --heading: #020617;
+  --card-title: #0F172A;
+  --sidebar: rgba(255, 255, 255, 0.8);
   --hover: rgba(59, 130, 246, 0.06);
-  --glow: rgba(59, 130, 246, 0.15);
+  --glow: rgba(59, 130, 246, 0.12);
   --primary: #3B82F6;
   --primary-hover: #2563EB;
   --accent-cyan: #06B6D4;
@@ -55,9 +56,10 @@
 }
 
 .dark {
+  /* DARK MODE - Cinematic AI */
   --background: #05080F;
-  --surface: rgba(8, 12, 22, 0.8);
-  --card: rgba(12, 17, 30, 0.6);
+  --surface: rgba(10, 15, 25, 0.8);
+  --card: rgba(15, 20, 35, 0.6);
   --border: rgba(255, 255, 255, 0.06);
   --primary-text: #F1F5F9;
   --secondary-text: #94A3B8;
@@ -65,9 +67,9 @@
   --placeholder: #475569;
   --heading: #FFFFFF;
   --card-title: #F8FAFC;
-  --sidebar: rgba(12, 17, 30, 0.7);
+  --sidebar: rgba(10, 15, 25, 0.9);
   --hover: rgba(59, 130, 246, 0.08);
-  --glow: rgba(59, 130, 246, 0.25);
+  --glow: rgba(59, 130, 246, 0.2);
   --primary: #3B82F6;
   --primary-hover: #60A5FA;
   --accent-cyan: #22D3EE;
@@ -90,7 +92,7 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.5s ease, color 0.5s ease;
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   overflow-x: hidden;
 }
 
@@ -100,7 +102,7 @@ body {
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     border: 1px solid var(--border);
-    transition: background-color 0.5s ease, border-color 0.5s ease;
+    transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
   
   .glass-hover {
@@ -283,4 +285,19 @@ body {
 
 .animate-scale-in {
   animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Theme transition overlay */
+.theme-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  background: var(--background);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.theme-transition.active {
+  opacity: 1;
 }

@@ -33,7 +33,7 @@ export const StatsSection = () => {
     <section className="relative py-24 px-6 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-gradient-to-r from-[var(--primary)]/5 via-transparent to-[var(--accent-cyan)]/5" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[var(--primary)]/5 via-transparent to-[var(--accent-cyan)]/5 dark:from-[var(--primary)]/10 dark:via-transparent dark:to-[var(--accent-cyan)]/10" />
       </div>
 
       <div className="max-w-7xl mx-auto">
@@ -48,7 +48,7 @@ export const StatsSection = () => {
               className="text-center group"
             >
               <div className="glass rounded-3xl p-8 transition-all duration-500 hover:border-[var(--primary)]/20">
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${stat.color} bg-opacity-10 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${stat.color} flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300`}>
                   <stat.icon className="w-7 h-7 text-white" />
                 </div>
                 <motion.div

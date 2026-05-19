@@ -57,7 +57,7 @@ export const AdaptiveMemory = () => {
     <section className="relative py-32 px-6 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-purple-500/5 rounded-full blur-[120px]" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full blur-[120px] opacity-10 dark:opacity-5" style={{ background: "#8B5CF6" }} />
       </div>
 
       <div className="max-w-7xl mx-auto">
@@ -77,7 +77,7 @@ export const AdaptiveMemory = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-center"
+            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-center text-[var(--heading)]"
           >
             Your AI
             <br />

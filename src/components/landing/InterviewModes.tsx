@@ -62,10 +62,10 @@ const modes = [
 
 export const InterviewModes = () => {
   return (
-    <section className="relative py-32 px-6 overflow-hidden">
+    <section id="modes" className="relative py-32 px-6 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[var(--primary)]/5 rounded-full blur-[150px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full blur-[150px] opacity-10 dark:opacity-5" style={{ background: "var(--primary)" }} />
       </div>
 
       <div className="max-w-7xl mx-auto">
@@ -85,7 +85,7 @@ export const InterviewModes = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-center"
+            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-center text-[var(--heading)]"
           >
             Choose Your
             <br />

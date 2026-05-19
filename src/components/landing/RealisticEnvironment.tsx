@@ -1,27 +1,25 @@
 import { motion } from "framer-motion";
 import { LucideBot, LucideUser, LucideMic, LucideBrain, LucideActivity, LucideMessageSquare } from "lucide-react";
 
-const WaveformVisualization = () => {
-  return (
-    <div className="flex items-center gap-[2px] h-12">
-      {Array.from({ length: 40 }).map((_, i) => (
-        <motion.div
-          key={i}
-          className="flex-1 rounded-full bg-gradient-to-t from-[var(--primary)] to-[var(--accent-cyan)]"
-          animate={{
-            height: [4, Math.random() * 36 + 8, 4],
-          }}
-          transition={{
-            duration: 0.8 + Math.random() * 0.4,
-            repeat: Infinity,
-            delay: i * 0.03,
-            ease: "easeInOut",
-          }}
-        />
-      ))}
-    </div>
-  );
-};
+const WaveformVisualization = () => (
+  <div className="flex items-center gap-[2px] h-12">
+    {Array.from({ length: 40 }).map((_, i) => (
+      <motion.div
+        key={i}
+        className="flex-1 rounded-full bg-gradient-to-t from-[var(--primary)] to-[var(--accent-cyan)]"
+        animate={{
+          height: [4, Math.random() * 36 + 8, 4],
+        }}
+        transition={{
+          duration: 0.8 + Math.random() * 0.4,
+          repeat: Infinity,
+          delay: i * 0.03,
+          ease: "easeInOut",
+        }}
+      />
+    ))}
+  </div>
+);
 
 const TypingIndicator = () => (
   <div className="flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-[var(--primary)]/5 border border-[var(--primary)]/10 w-fit">
@@ -60,8 +58,8 @@ export const RealisticEnvironment = () => {
     <section className="relative py-32 px-6 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-[var(--primary)]/5 rounded-full blur-[120px]" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[var(--accent-cyan)]/5 rounded-full blur-[100px]" />
+        <div className="absolute top-1/2 right-0 w-[500px] h-[500px] rounded-full blur-[120px] opacity-10 dark:opacity-5" style={{ background: "var(--primary)" }} />
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full blur-[100px] opacity-10 dark:opacity-5" style={{ background: "var(--accent-cyan)" }} />
       </div>
 
       <div className="max-w-7xl mx-auto">
@@ -81,7 +79,7 @@ export const RealisticEnvironment = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-center"
+            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-center text-[var(--heading)]"
           >
             Feels Like a
             <br />

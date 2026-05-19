@@ -59,7 +59,7 @@ const MetricCard = ({ metric, index }: { metric: typeof metrics[0]; index: numbe
       className="glass rounded-3xl p-6 group hover:border-[var(--primary)]/20 transition-all duration-500"
     >
       <div className="flex items-center gap-3 mb-4">
-        <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${metric.color} bg-opacity-10 flex items-center justify-center`}>
+        <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${metric.color} flex items-center justify-center`}>
           <metric.icon className="w-5 h-5 text-white" />
         </div>
         <span className="text-sm font-medium text-[var(--secondary-text)]">{metric.label}</span>
@@ -96,11 +96,11 @@ const MetricCard = ({ metric, index }: { metric: typeof metrics[0]; index: numbe
 
 export const VoiceAnalytics = () => {
   return (
-    <section className="relative py-32 px-6 overflow-hidden">
+    <section id="analytics" className="relative py-32 px-6 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[var(--accent-cyan)]/5 rounded-full blur-[120px]" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-purple-500/5 rounded-full blur-[100px]" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full blur-[120px] opacity-10 dark:opacity-5" style={{ background: "var(--accent-cyan)" }} />
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full blur-[100px] opacity-10 dark:opacity-5" style={{ background: "#8B5CF6" }} />
       </div>
 
       <div className="max-w-7xl mx-auto">
@@ -120,7 +120,7 @@ export const VoiceAnalytics = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-center"
+            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-center text-[var(--heading)]"
           >
             Deep Voice
             <br />

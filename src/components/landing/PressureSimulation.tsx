@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { LucideTimer, LucideAlertTriangle, LucideHeartPulse, LucideGauge } from "lucide-react";
+import { LucideTimer, LucideAlertTriangle, LucideHeartPulse } from "lucide-react";
 
 const PressureStages = [
   {
@@ -57,7 +57,6 @@ const StressMeter = ({ value }: { value: number }) => {
         viewport={{ once: true }}
         transition={{ duration: 1.5, ease: "easeOut" }}
       />
-      {/* Pulse effect */}
       <motion.div
         className="absolute inset-y-0 right-0 w-4 rounded-full bg-white/30"
         animate={{ opacity: [0.5, 1, 0.5] }}
@@ -68,34 +67,32 @@ const StressMeter = ({ value }: { value: number }) => {
   );
 };
 
-const CountdownTimer = () => {
-  return (
-    <div className="flex items-center gap-3">
-      <div className="relative">
-        <div className="w-16 h-16 rounded-2xl bg-[var(--danger)]/10 border border-[var(--danger)]/20 flex items-center justify-center">
-          <LucideTimer className="w-7 h-7 text-[var(--danger)]" />
-        </div>
-        <motion.div
-          className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[var(--danger)]"
-          animate={{ scale: [1, 1.3, 1] }}
-          transition={{ duration: 1, repeat: Infinity }}
-        />
+const CountdownTimer = () => (
+  <div className="flex items-center gap-3">
+    <div className="relative">
+      <div className="w-16 h-16 rounded-2xl bg-[var(--danger)]/10 border border-[var(--danger)]/20 flex items-center justify-center">
+        <LucideTimer className="w-7 h-7 text-[var(--danger)]" />
       </div>
-      <div>
-        <div className="text-2xl font-bold text-[var(--primary-text)] font-mono">04:32</div>
-        <div className="text-xs text-[var(--secondary-text)]">Remaining</div>
-      </div>
+      <motion.div
+        className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[var(--danger)]"
+        animate={{ scale: [1, 1.3, 1] }}
+        transition={{ duration: 1, repeat: Infinity }}
+      />
     </div>
-  );
-};
+    <div>
+      <div className="text-2xl font-bold text-[var(--primary-text)] font-mono">04:32</div>
+      <div className="text-xs text-[var(--secondary-text)]">Remaining</div>
+    </div>
+  </div>
+);
 
 export const PressureSimulation = () => {
   return (
     <section className="relative py-32 px-6 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-red-500/5 rounded-full blur-[120px]" />
-        <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-orange-500/5 rounded-full blur-[100px]" />
+        <div className="absolute top-1/2 left-0 w-[500px] h-[500px] rounded-full blur-[120px] opacity-10 dark:opacity-5" style={{ background: "#EF4444" }} />
+        <div className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full blur-[100px] opacity-10 dark:opacity-5" style={{ background: "#F97316" }} />
       </div>
 
       <div className="max-w-7xl mx-auto">
@@ -115,7 +112,7 @@ export const PressureSimulation = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-center"
+            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-center text-[var(--heading)]"
           >
             Build Real
             <br />
@@ -188,8 +185,7 @@ export const PressureSimulation = () => {
                 <div className={`absolute inset-0 bg-gradient-to-r ${stage.color} opacity-0 group-hover:opacity-5 transition-opacity`} />
                 <div className="relative z-10 flex items-center gap-4">
                   <div className={`w-12 h-12 rounded-xl ${stage.bgColor} flex items-center justify-center shrink-0`}>
-                    <LucideGauge className={`w-6 h-6 bg-gradient-to-r ${stage.color} bg-clip-text`} style={{ color: 'transparent' }} />
-                    <span className={`text-lg font-bold bg-gradient-to-r ${stage.color} bg-clip-text text-transparent absolute`}>
+                    <span className={`text-lg font-bold bg-gradient-to-r ${stage.color} bg-clip-text text-transparent`}>
                       {stage.stress}
                     </span>
                   </div>

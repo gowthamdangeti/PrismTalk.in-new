@@ -3,7 +3,7 @@ import {
   LucideLayoutDashboard, 
   LucideMic2, 
   LucideUsers, 
-  LucideLineChart, 
+  LucideBarChart3, 
   LucideUser 
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
@@ -13,7 +13,7 @@ const items = [
   { icon: LucideLayoutDashboard, label: "Home", href: "/dashboard" },
   { icon: LucideMic2, label: "Interview", href: "/mock-interview" },
   { icon: LucideUsers, label: "GD", href: "/gd-simulator" },
-  { icon: LucideLineChart, label: "Stats", href: "/placement-score" },
+  { icon: LucideBarChart3, label: "Analytics", href: "/analytics" },
   { icon: LucideUser, label: "Profile", href: "/settings" },
 ];
 
@@ -24,7 +24,7 @@ export const BottomNav = () => {
     <motion.nav
       initial={{ y: 100 }}
       animate={{ y: 0 }}
-      className="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-50 glass rounded-[24px] p-2 flex items-center justify-between shadow-2xl border-[var(--border)]"
+      className="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-50 glass rounded-[24px] p-2 flex items-center justify-between transition-colors duration-500"
     >
       {items.map((item) => {
         const isActive = location.pathname === item.href;
@@ -32,15 +32,15 @@ export const BottomNav = () => {
           <Link key={item.label} to={item.href} className="flex-1 relative">
             <div className={cn(
               "flex flex-col items-center gap-1 p-2 rounded-2xl transition-all duration-300 relative z-10",
-              isActive ? "text-white" : "text-[var(--secondary-text)]"
+              isActive ? "text-[var(--primary)]" : "text-[var(--secondary-text)]"
             )}>
-              <item.icon className="w-6 h-6" />
-              <span className="text-[10px] font-bold uppercase tracking-tighter">{item.label}</span>
+              <item.icon className="w-5 h-5" />
+              <span className="text-[10px] font-medium">{item.label}</span>
             </div>
             {isActive && (
               <motion.div
                 layoutId="bottom-nav-active"
-                className="absolute inset-0 bg-primary rounded-2xl z-0"
+                className="absolute inset-0 bg-[var(--primary)]/15 rounded-2xl z-0"
                 transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
               />
             )}

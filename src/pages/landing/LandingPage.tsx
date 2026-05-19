@@ -6,6 +6,7 @@ import { VoiceAnalytics } from "@/components/landing/VoiceAnalytics";
 import { PressureSimulation } from "@/components/landing/PressureSimulation";
 import { AdaptiveMemory } from "@/components/landing/AdaptiveMemory";
 import { RealisticEnvironment } from "@/components/landing/RealisticEnvironment";
+import { DebateArena } from "@/components/landing/DebateArena";
 import { StatsSection } from "@/components/landing/StatsSection";
 import { CTASection } from "@/components/landing/CTASection";
 
@@ -20,6 +21,7 @@ export default function LandingPage() {
         <VoiceAnalytics />
         <PressureSimulation />
         <AdaptiveMemory />
+        <DebateArena />
         <RealisticEnvironment />
         <CTASection />
       </main>
