@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { LucideCommand, LucideLoader2, LucideArrowRight, LucideEye, LucideEyeOff } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useAuthStore } from "@/store/authStore";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -58,9 +58,28 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [focusedField, setFocusedField] = useState<string | null>(null);
   
-  const { signIn, signUp, signInWithGoogle } = useAuthStore();
+  const { signIn, signUp, signInWithGoogle, user, initialized } = useAuthStore();
   const navigate = useNavigate();
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (initialized && user) {
+      navigate("/dashboard", { replace: true });
+    }
+  }, [initialized, user, navigate]);
+
+  useEffect(() => {
+    const authError = searchParams.get("error");
+    if (authError) {
+      const messages: Record<string, string> = {
+        "no-supabase": "Authentication service is not configured.",
+        "auth-failed": "Authentication failed. Please try again.",
+        "no-session": "No session found. Please sign in again.",
+        "callback-failed": "Sign-in process failed. Please try again.",
+      };
+      setError(messages[authError] || "An unexpected error occurred.");
+    }
+  }, [searchParams]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -94,6 +113,8 @@ export default function LoginPage() {
       setError(result.error);
       setLoading(false);
     }
+    // If no error, browser redirects to Google OAuth page
+    // loading state will be reset when user returns via callback
   };
 
   return (

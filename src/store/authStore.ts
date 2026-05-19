@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 import { supabase } from '@/lib/supabase';
+import type { Session, User as SupabaseUser } from '@supabase/supabase-js';
 
-interface User {
+export interface User {
   id: string;
   email: string;
   full_name?: string;
@@ -10,17 +11,101 @@ interface User {
 
 interface AuthStore {
   user: User | null;
+  session: Session | null;
+  initialized: boolean;
   loading: boolean;
+  setUser: (user: User | null) => void;
+  setSession: (session: Session | null) => void;
+  setInitialized: (val: boolean) => void;
   signIn: (email: string, password: string) => Promise<{ error: string | null }>;
   signUp: (email: string, password: string, fullName: string) => Promise<{ error: string | null }>;
   signInWithGoogle: () => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
-  checkSession: () => Promise<void>;
+  initialize: () => Promise<void>;
+}
+
+async function syncProfile(supabaseUser: SupabaseUser): Promise<User | null> {
+  if (!supabase) return null;
+
+  let { data: profile } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('id', supabaseUser.id)
+    .maybeSingle();
+
+  if (!profile) {
+    const fullName = supabaseUser.user_metadata?.full_name || '';
+    const avatarUrl = supabaseUser.user_metadata?.avatar_url || '';
+
+    const { data: newProfile, error: insertError } = await supabase
+      .from('profiles')
+      .insert({
+        id: supabaseUser.id,
+        email: supabaseUser.email!,
+        full_name: fullName,
+        avatar_url: avatarUrl,
+      })
+      .select()
+      .maybeSingle();
+
+    if (!insertError && newProfile) {
+      profile = newProfile;
+    }
+  }
+
+  return {
+    id: supabaseUser.id,
+    email: supabaseUser.email!,
+    full_name: profile?.full_name || supabaseUser.user_metadata?.full_name,
+    avatar_url: profile?.avatar_url || supabaseUser.user_metadata?.avatar_url,
+  };
 }
 
 export const useAuthStore = create<AuthStore>((set) => ({
   user: null,
+  session: null,
+  initialized: false,
   loading: true,
+
+  setUser: (user) => set({ user }),
+  setSession: (session) => set({ session }),
+  setInitialized: (val) => set({ initialized: val, loading: false }),
+
+  initialize: async () => {
+    if (!supabase) {
+      set({ user: null, session: null, initialized: true, loading: false });
+      return;
+    }
+
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+
+      if (session?.user) {
+        const userData = await syncProfile(session.user);
+        set({ user: userData, session, initialized: true, loading: false });
+      } else {
+        set({ user: null, session: null, initialized: true, loading: false });
+      }
+
+      supabase.auth.onAuthStateChange(async (event, newSession) => {
+        if (event === 'SIGNED_IN' && newSession?.user) {
+          const userData = await syncProfile(newSession.user);
+          set({ user: userData, session: newSession, loading: false });
+        } else if (event === 'SIGNED_OUT') {
+          set({ user: null, session: null, loading: false });
+        } else if (event === 'TOKEN_REFRESHED' && newSession?.user) {
+          const userData = await syncProfile(newSession.user);
+          set({ user: userData, session: newSession });
+        } else if (event === 'USER_UPDATED' && newSession?.user) {
+          const userData = await syncProfile(newSession.user);
+          set({ user: userData, session: newSession });
+        }
+      });
+    } catch (error) {
+      console.error('Auth initialization error:', error);
+      set({ user: null, session: null, initialized: true, loading: false });
+    }
+  },
 
   signIn: async (email: string, password: string) => {
     if (!supabase) {
@@ -35,39 +120,9 @@ export const useAuthStore = create<AuthStore>((set) => ({
 
       if (error) throw error;
 
-      if (data.user) {
-        let { data: profile } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('id', data.user.id)
-          .maybeSingle();
-
-        if (!profile) {
-          const fullName = data.user.user_metadata?.full_name || '';
-          const avatarUrl = data.user.user_metadata?.avatar_url || '';
-          const { data: newProfile, error: insertError } = await supabase
-            .from('profiles')
-            .insert({
-              id: data.user.id,
-              email: data.user.email!,
-              full_name: fullName,
-              avatar_url: avatarUrl,
-            })
-            .select()
-            .maybeSingle();
-          
-          if (!insertError && newProfile) {
-            profile = newProfile;
-          }
-        }
-
-        const userData: User = {
-          id: data.user.id,
-          email: data.user.email!,
-          full_name: profile?.full_name || data.user.user_metadata?.full_name,
-          avatar_url: profile?.avatar_url || data.user.user_metadata?.avatar_url,
-        };
-        set({ user: userData });
+      if (data?.user) {
+        const userData = await syncProfile(data.user);
+        set({ user: userData, session: data.session });
       }
 
       return { error: null };
@@ -86,22 +141,26 @@ export const useAuthStore = create<AuthStore>((set) => ({
         email,
         password,
         options: {
-          data: {
-            full_name: fullName,
-          },
+          data: { full_name: fullName },
         },
       });
 
       if (error) throw error;
 
-      if (data.user) {
+      if (data?.user) {
         await supabase.from('profiles').insert({
           id: data.user.id,
           email: data.user.email!,
           full_name: fullName,
         });
 
-        set({ user: { id: data.user.id, email: data.user.email!, full_name: fullName } });
+        const userData: User = {
+          id: data.user.id,
+          email: data.user.email!,
+          full_name: fullName,
+          avatar_url: data.user.user_metadata?.avatar_url,
+        };
+        set({ user: userData, session: data.session });
       }
 
       return { error: null };
@@ -119,7 +178,7 @@ export const useAuthStore = create<AuthStore>((set) => ({
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: `${window.location.origin}/dashboard`,
+          redirectTo: `${window.location.origin}/auth/callback`,
         },
       });
 
@@ -135,73 +194,6 @@ export const useAuthStore = create<AuthStore>((set) => ({
     if (supabase) {
       await supabase.auth.signOut();
     }
-    set({ user: null });
-  },
-
-  checkSession: async () => {
-    if (!supabase) {
-      set({ user: null, loading: false });
-      return;
-    }
-
-    try {
-      const { data: { user } } = await supabase.auth.getUser();
-      
-      if (user) {
-        let { data: profile } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('id', user.id)
-          .maybeSingle();
-
-        if (!profile) {
-          const fullName = user.user_metadata?.full_name || '';
-          const avatarUrl = user.user_metadata?.avatar_url || '';
-          const { data: newProfile, error: insertError } = await supabase
-            .from('profiles')
-            .insert({
-              id: user.id,
-              email: user.email!,
-              full_name: fullName,
-              avatar_url: avatarUrl,
-            })
-            .select()
-            .maybeSingle();
-          
-          if (!insertError && newProfile) {
-            profile = newProfile;
-          }
-        }
-
-        const userData: User = {
-          id: user.id,
-          email: user.email!,
-          full_name: profile?.full_name || user.user_metadata?.full_name,
-          avatar_url: profile?.avatar_url || user.user_metadata?.avatar_url,
-        };
-
-        set({ user: userData, loading: false });
-      } else {
-        set({ user: null, loading: false });
-      }
-    } catch (error) {
-      set({ user: null, loading: false });
-    }
+    set({ user: null, session: null });
   },
 }));
-
-// Initialize auth check
-if (supabase) {
-  useAuthStore.getState().checkSession();
-
-  // Listen for auth changes
-  supabase.auth.onAuthStateChange((_event: any, session: any) => {
-    if (session?.user) {
-      useAuthStore.getState().checkSession();
-    } else {
-      useAuthStore.setState({ user: null, loading: false });
-    }
-  });
-} else {
-  useAuthStore.setState({ user: null, loading: false });
-}
